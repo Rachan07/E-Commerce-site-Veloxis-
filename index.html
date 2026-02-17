@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOXIS | Premium E-Commerce</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand" onclick="filterProducts('all')">VELO<span>XIS</span></div>
+        <nav>
+            <div class="nav-group">
+                <p>Marketplace</p>
+                <a onclick="filterProducts('all')">Latest Drops</a>
+                <a onclick="filterProducts('men')">Menswear</a>
+                <a onclick="filterProducts('women')">Womenswear</a>
+                <a onclick="filterProducts('electronics')">Tech & Gear</a>
+                <a onclick="filterProducts('accessories')">Essentials</a>
+            </div>
+            <div class="nav-group">
+                <p>Account</p>
+                <a onclick="showPage('login-page')" id="user-display">Login</a>
+                <a onclick="showPage('orders-page')">My Orders</a>
+                <a onclick="showPage('cart-page')">Shopping Bag (<span id="cart-count">0</span>)</a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section id="store-page" class="page active">
+            <header class="content-header">
+                <h1 id="cat-title">Veloxis Prime Collection</h1>
+            </header>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section id="login-page" class="page">
+            <div class="glass-card">
+                <h2>Sync to Veloxis</h2>
+                <p style="color: #666; font-size: 14px;">Access your orders and premium rewards.</p>
+                <form onsubmit="handleAuth(event)">
+                    <input type="email" id="login-email" placeholder="Email Address" required>
+                    <input type="password" placeholder="Password" required>
+                    <button class="btn-primary">Initialize Login</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="cart-page" class="page">
+            <div class="checkout-split">
+                <div class="cart-details">
+                    <h2>Checkout Manifest</h2>
+                    <div id="cart-items-list"></div>
+                    <div id="cart-empty-msg" style="display:none; padding: 40px 0; color: #888;">No items detected in your bag.</div>
+                </div>
+                
+                <div class="payment-sidebar">
+                    <div id="checkout-section">
+                        <h3>Shipping Info</h3>
+                        <textarea id="addr-text" placeholder="Full Delivery Address..."></textarea>
+                        
+                        <h3>Payment Hub</h3>
+                        <div class="pay-methods">
+                            <label class="pay-chip"><input type="radio" name="pay" value="UPI" checked> UPI</label>
+                            <label class="pay-chip"><input type="radio" name="pay" value="Card"> Card</label>
+                            <label class="pay-chip"><input type="radio" name="pay" value="Cash"> Cash</label>
+                        </div>
+
+                        <div class="total-line">
+                            <span>Total Due</span>
+                            <span id="final-price">₹0</span>
+                        </div>
+                        <button class="btn-primary" onclick="placeOrder()">Authorize Transaction</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="orders-page" class="page">
+            <h2>Transaction History</h2>
+            <div id="orders-list">No recent logs.</div>
+        </section>
+
+        <section id="success-page" class="page">
+            <div class="success-wrap">
+                <div class="confetti">✦</div>
+                <h1>Order Transmitted</h1>
+                <p>Your Veloxis shipment is being prepared for dispatch.</p>
+                <div id="order-details-box" style="margin: 20px 0; line-height: 1.8;"></div>
+                <button class="btn-primary" style="width: 250px;" onclick="showPage('store-page')">Continue Browsing</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
